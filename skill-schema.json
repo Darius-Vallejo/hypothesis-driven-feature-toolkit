@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Darius-Vallejo/hypothesis-driven-feature-toolkit/main/skill-schema.json",
+  "title": "Skill Toolkit Manifest",
+  "description": "Schema for .skill.json manifest files that describe a collection of AI prompt skills with a defined pipeline.",
+  "type": "object",
+  "required": ["name", "version", "description", "skills", "pipeline"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Reference to this schema for validation."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the toolkit."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the toolkit."
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of what the toolkit does."
+    },
+    "author": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Searchable tags for discovery."
+    },
+    "pipeline": {
+      "type": "object",
+      "required": ["flow"],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "flow": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ordered list of skill IDs defining the execution sequence."
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "step", "path", "inputs", "outputs"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique identifier for this skill. Used in pipeline.flow and input source references."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name."
+          },
+          "description": {
+            "type": "string",
+            "description": "What this skill does in one sentence."
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Position in the pipeline (1-based)."
+          },
+          "path": {
+            "type": "string",
+            "description": "Relative path to the prompt template file."
+          },
+          "role": {
+            "type": "string",
+            "description": "The AI persona/role used in this skill."
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "required", "description"],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["freetext", "document", "data"],
+                  "description": "freetext = raw user input, document = output from a previous skill, data = structured data."
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": "string",
+                  "description": "Skill ID that produces this input. Only for type 'document'."
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "description"],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["document", "data"]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "feeds_into": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Skill IDs that consume this output."
+                }
+              }
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Sections the output document will contain."
+          }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "recommended_models": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

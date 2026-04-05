@@ -1,0 +1,251 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Darius-Vallejo/hypothesis-driven-feature-toolkit/main/skill-schema.json",
+  "name": "Hypothesis-Driven Feature Definition Toolkit",
+  "version": "1.0.0",
+  "description": "A 5-step AI prompt toolkit that guides product teams from raw idea to fully defined feature using hypothesis-driven development.",
+  "author": "Darius Vallejo",
+  "license": "MIT",
+  "repository": "https://github.com/Darius-Vallejo/hypothesis-driven-feature-toolkit",
+  "tags": [
+    "product-management",
+    "hypothesis-driven-development",
+    "feature-definition",
+    "lean-startup",
+    "product-owner"
+  ],
+  "pipeline": {
+    "description": "Each step feeds its output as input into the next step. Run sequentially for best results.",
+    "flow": ["hypothesis", "value-analysis", "task-breakdown", "ux-flow", "validation-metrics"]
+  },
+  "skills": [
+    {
+      "id": "hypothesis",
+      "name": "Hypothesis Formulation",
+      "description": "Transform a raw idea into a structured, testable hypothesis with assumptions and success/failure criteria.",
+      "step": 1,
+      "path": "01-Hypothesis/Guided-Hypothesis-Formulation.md",
+      "role": "Product Strategist and Lean Startup Advisor",
+      "inputs": [
+        {
+          "name": "braindump",
+          "type": "freetext",
+          "required": true,
+          "description": "Raw idea, problem, opportunity, or feature concept. Unstructured is fine."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hypothesis-document",
+          "type": "document",
+          "description": "Structured hypothesis with problem statement, persona, hypothesis statement, assumptions, success/failure criteria, and scope.",
+          "feeds_into": ["value-analysis"]
+        }
+      ],
+      "sections": [
+        "Problem Statement",
+        "Target Persona",
+        "Hypothesis Statement",
+        "Key Assumptions",
+        "Success Criteria",
+        "Failure Criteria",
+        "Scope Boundaries"
+      ]
+    },
+    {
+      "id": "value-analysis",
+      "name": "Value Analysis",
+      "description": "Evaluate the hypothesis across 5 dimensions (user impact, business impact, strategic alignment, confidence, effort) and produce a scored recommendation.",
+      "step": 2,
+      "path": "02-Value-Analysis/Guided-Value-Analysis.md",
+      "role": "Product Analyst and Business Strategist",
+      "inputs": [
+        {
+          "name": "hypothesis-document",
+          "type": "document",
+          "required": true,
+          "source": "hypothesis",
+          "description": "Output from Step 1: Hypothesis Formulation."
+        },
+        {
+          "name": "business-context",
+          "type": "freetext",
+          "required": false,
+          "description": "Optional: company OKRs, product strategy, roadmap, competitive landscape, team capacity."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value-analysis-document",
+          "type": "document",
+          "description": "Scored value analysis with composite score, risk matrix, opportunity cost, and proceed/pivot/park recommendation.",
+          "feeds_into": ["task-breakdown"]
+        }
+      ],
+      "sections": [
+        "Hypothesis Summary",
+        "Value Dimensions (scored 1-10)",
+        "Composite Score (1-100)",
+        "Risk Matrix",
+        "Opportunity Cost",
+        "Recommendation"
+      ]
+    },
+    {
+      "id": "task-breakdown",
+      "name": "Task Breakdown",
+      "description": "Decompose the feature into clear behavioral tasks with acceptance criteria, prioritized by hypothesis validation importance.",
+      "step": 3,
+      "path": "03-Task-Breakdown/Guided-Task-Breakdown.md",
+      "role": "Product Owner and Agile Coach",
+      "inputs": [
+        {
+          "name": "hypothesis-document",
+          "type": "document",
+          "required": true,
+          "source": "hypothesis",
+          "description": "Output from Step 1: Hypothesis Formulation."
+        },
+        {
+          "name": "value-analysis-document",
+          "type": "document",
+          "required": true,
+          "source": "value-analysis",
+          "description": "Output from Step 2: Value Analysis."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "task-breakdown-document",
+          "type": "document",
+          "description": "Prioritized task list (P0/P1/P2) with acceptance criteria in Given-When-Then format, dependency map, and scope summary.",
+          "feeds_into": ["ux-flow"]
+        }
+      ],
+      "sections": [
+        "Feature Summary",
+        "Task List by Priority (P0/P1/P2)",
+        "Dependency Map",
+        "Scope Summary",
+        "Open Questions"
+      ]
+    },
+    {
+      "id": "ux-flow",
+      "name": "UX Flow",
+      "description": "Map the complete user journey screen by screen — what the user sees, does, and decides at each point. Not visual design.",
+      "step": 4,
+      "path": "04-UX-Flow/Guided-UX-Flow.md",
+      "role": "UX Strategist and Interaction Designer",
+      "inputs": [
+        {
+          "name": "hypothesis-document",
+          "type": "document",
+          "required": true,
+          "source": "hypothesis",
+          "description": "Output from Step 1: Hypothesis Formulation."
+        },
+        {
+          "name": "value-analysis-document",
+          "type": "document",
+          "required": true,
+          "source": "value-analysis",
+          "description": "Output from Step 2: Value Analysis."
+        },
+        {
+          "name": "task-breakdown-document",
+          "type": "document",
+          "required": true,
+          "source": "task-breakdown",
+          "description": "Output from Step 3: Task Breakdown."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ux-flow-document",
+          "type": "document",
+          "description": "Complete UX flow with screen inventory, detailed screen descriptions, state variations, decision points, error handling, and Mermaid flow diagrams.",
+          "feeds_into": ["validation-metrics"]
+        }
+      ],
+      "sections": [
+        "Flow Overview + Mermaid Diagram",
+        "Screen/State Inventory",
+        "Detailed Flow (per screen)",
+        "Decision Points",
+        "Error Handling Summary",
+        "Edge Cases",
+        "Flow Metrics"
+      ]
+    },
+    {
+      "id": "validation-metrics",
+      "name": "Validation & Metrics",
+      "description": "Define what to measure, how to measure it, and what decisions to make based on results. Closes the hypothesis loop.",
+      "step": 5,
+      "path": "05-Validation-Metrics/Guided-Validation-Metrics.md",
+      "role": "Product Analyst and Experimentation Specialist",
+      "inputs": [
+        {
+          "name": "hypothesis-document",
+          "type": "document",
+          "required": true,
+          "source": "hypothesis",
+          "description": "Output from Step 1: Hypothesis Formulation."
+        },
+        {
+          "name": "value-analysis-document",
+          "type": "document",
+          "required": true,
+          "source": "value-analysis",
+          "description": "Output from Step 2: Value Analysis."
+        },
+        {
+          "name": "task-breakdown-document",
+          "type": "document",
+          "required": true,
+          "source": "task-breakdown",
+          "description": "Output from Step 3: Task Breakdown."
+        },
+        {
+          "name": "ux-flow-document",
+          "type": "document",
+          "required": true,
+          "source": "ux-flow",
+          "description": "Output from Step 4: UX Flow."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "validation-plan",
+          "type": "document",
+          "description": "Validation plan with metric hierarchy, instrumentation plan, experiment design, timeline, and decision framework."
+        }
+      ],
+      "sections": [
+        "Hypothesis Recap",
+        "Metric Hierarchy (Primary/Secondary/Guardrail)",
+        "Instrumentation Plan",
+        "Experiment Design",
+        "Timeline",
+        "Decision Framework",
+        "Learning Plan"
+      ]
+    }
+  ],
+  "usage": {
+    "instructions": [
+      "Start with step 1 (hypothesis) or jump to any step if you have prior documents.",
+      "Open the prompt file at the skill's 'path' field.",
+      "Replace placeholder sections (marked with <<< >>>) with your content.",
+      "Paste the prompt into any large context AI model (Claude, GPT-4, Gemini).",
+      "Engage in the guided Q&A — the AI asks 1-3 questions at a time.",
+      "Feed each step's output into the next step's inputs."
+    ],
+    "recommended_models": [
+      "claude-opus-4-6",
+      "claude-sonnet-4-6",
+      "gpt-4o",
+      "gemini-pro"
+    ]
+  }
+}

@@ -75,6 +75,8 @@ These prompts work best with **large context window models** since they involve 
 ```
 Skills/
 ├── README.md                              ← You are here
+├── toolkit.skill.json                     ← Manifest: import this to load all skills
+├── skill-schema.json                      ← JSON Schema for .skill.json validation
 ├── LICENSE
 ├── .gitignore
 ├── 01-Hypothesis/
@@ -93,6 +95,57 @@ Skills/
     ├── README.md
     └── Guided-Validation-Metrics.md
 ```
+
+## The `.skill.json` Manifest
+
+The `toolkit.skill.json` file is the **entry point** for the entire toolkit. When you import the zip or clone the repo, any tool or agent that reads this file gets:
+
+- **Toolkit metadata** — name, version, author, tags
+- **Pipeline definition** — the ordered flow of skills
+- **Skill registry** — each skill with its path, inputs, outputs, role, and sections
+- **Input/output mapping** — which skill feeds into which, with source references
+- **Usage instructions** — how to run the pipeline and recommended models
+
+### How It Works
+
+```
+Import .zip / Clone repo
+        │
+        ▼
+  Read toolkit.skill.json
+        │
+        ▼
+  Discover 5 skills in order
+        │
+        ▼
+  Load each skill's prompt from its "path"
+        │
+        ▼
+  Chain inputs → outputs across the pipeline
+```
+
+### Validating the Manifest
+
+The `skill-schema.json` file provides a JSON Schema for validation:
+
+```bash
+# Using ajv-cli
+npx ajv validate -s skill-schema.json -d toolkit.skill.json
+
+# Using check-jsonschema
+check-jsonschema --schemafile skill-schema.json toolkit.skill.json
+```
+
+### Building Your Own Skills
+
+Create a new `.skill.json` following the schema. The key fields:
+
+| Field | Purpose |
+|-------|---------|
+| `pipeline.flow` | Ordered array of skill IDs |
+| `skills[].path` | Relative path to the prompt `.md` file |
+| `skills[].inputs[].source` | Which skill ID produces this input |
+| `skills[].outputs[].feeds_into` | Which skill IDs consume this output |
 
 ## Inspired By
 
